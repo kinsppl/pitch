@@ -776,109 +776,20 @@
   @media (min-width:1000px){.ptable .td.root{padding-top:16px;padding-bottom:16px}}
   @media (max-width:639px) and (max-height:620px){.ptable .td.root{padding-top:9px;padding-bottom:9px}}
 
-  /* ---------- Slide 10: animated artwork mosaic with the Kinsppl logo in the centre ---------- */
-  .slide.endslide{padding:0;position:relative;overflow:hidden;background:#f2f2f7}
-  .mosaic{position:absolute;inset:0;display:grid;gap:6px;padding:6px;
-    grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr)}
-  .mosaic img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;min-height:0}
-  @media (min-aspect-ratio:1/1){.mosaic{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr)}}
-  .endcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
-    width:min(88vw,560px);padding:28px 24px 30px;border-radius:28px;text-align:center;
-    display:flex;flex-direction:column;align-items:center;gap:16px}
-  .endcard p{font-size:18px;line-height:23px;font-weight:600;color:var(--ink);letter-spacing:-0.01em}
-  .endmark{height:44px;width:auto;display:block}
-  @media (min-width:640px){.endcard{padding:40px 40px 44px;gap:20px}.endcard p{font-size:24px;line-height:30px}.endmark{height:64px}}
-  @media (max-width:639px) and (max-height:620px){.endcard{padding:20px 18px 22px;gap:12px}.endcard p{font-size:16px;line-height:20px}.endmark{height:36px}}
 
   .nav .cnt{white-space:nowrap}
   /* A few tiles only: 2 x 3 on phones, 3 x 2 on wide screens */
-  .mosaic{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)}
-  @media (min-aspect-ratio:1/1){.mosaic{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}}
   /* Centre glass tile: less space on the left and right; it hugs its content */
-  .endcard{width:max-content;max-width:calc(100vw - 32px);padding-left:20px;padding-right:20px}
-  @media (min-width:640px){.endcard{padding-left:28px;padding-right:28px}}
   /* Centre tile line: smaller and lighter */
-  .endcard p{font-size:15px;line-height:20px;font-weight:500}
-  @media (min-width:640px){.endcard p{font-size:19px;line-height:24px}}
-  @media (max-width:639px) and (max-height:620px){.endcard p{font-size:14px;line-height:18px}}
   /* "Visit website" under the logo: the repo's moving purple ring, same as "Let's chat" */
-  .endbtn{margin-top:4px}
-  .endbtn .chat{height:44px;padding:0 22px;font-size:15px}
-  @media (min-width:640px){.endbtn .chat{height:52px;padding:0 26px;font-size:17px}}
-  @media (max-width:639px) and (max-height:620px){.endbtn .chat{height:38px;padding:0 18px;font-size:14px}}
   /* Phones (tall screens): only 4 tiles, 2 x 2 */
-  @media (max-aspect-ratio:1/1){
-    .mosaic{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
-    .mosaic img:nth-child(n+5){display:none}
-  }
   /* ---------- Slide 10: 3 x 3 grid, the Kinsppl tile in the centre, nothing overlaps ---------- */
-  .grid9{position:absolute;inset:0;display:grid;gap:6px;padding:76px 8px 80px;
-    grid-template-columns:1fr minmax(0,auto) 1fr;grid-template-rows:1fr auto 1fr}
-  .grid9 img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;min-width:0;min-height:0}
-  .grid9 .endcard{position:static;transform:none;width:auto;max-width:none;align-self:stretch;justify-content:center;
-    border-radius:12px;padding:18px 12px;gap:10px}
-  .grid9 .endcard p{font-size:13px;line-height:17px;max-width:150px}
-  .grid9 .endmark{height:28px}
-  .grid9 .endbtn .chat{height:38px;padding:0 14px;font-size:13px}
-  @media (min-width:640px){
-    .grid9{gap:8px;padding:92px 16px 96px}
-    .grid9 .endcard{padding:24px 28px;gap:14px;border-radius:16px}
-    .grid9 .endcard p{font-size:17px;line-height:22px;max-width:none}
-    .grid9 .endmark{height:48px}
-    .grid9 .endbtn .chat{height:48px;padding:0 22px;font-size:16px}
-    .grid9 img{border-radius:16px}
-  }
-  @media (max-width:639px) and (max-height:620px){
-    .grid9{padding:62px 6px 58px;gap:5px}
-    .grid9 .endcard{padding:12px 10px;gap:8px}
-    .grid9 .endcard p{font-size:12px;line-height:15px}
-    .grid9 .endmark{height:24px}
-    .grid9 .endbtn .chat{height:32px;font-size:12px;padding:0 12px}
-  }
   /* Tiles take no space of their own, so the grid sets every size */
-  .grid9 img{contain:size}
   /* Phones: centre column a little wider so the Kinsppl tile fits */
-  .grid9{grid-template-columns:1fr 1.7fr 1fr;grid-template-rows:1fr auto 1fr}
   /* Wider screens: an even 3 x 3 grid */
-  @media (min-width:640px){.grid9{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}}
-  @media (min-width:640px) and (max-height:760px){
-    .grid9 .endcard{padding:14px 20px;gap:10px}
-    .grid9 .endcard p{font-size:15px;line-height:19px}
-    .grid9 .endmark{height:36px}
-    .grid9 .endbtn .chat{height:40px;font-size:14px;padding:0 18px}
-  }
   /* ---------- Kinsppl tile: real liquid glass over moving artwork (repo liquid-glass recipe) ---------- */
-  .cardcell{position:relative;min-width:0;min-height:0;border-radius:12px;overflow:hidden;display:grid}
-  .cardbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;contain:size}
-  .cardcell .endcard{position:relative;z-index:1;margin:10px;border-radius:12px}
-  @media (min-width:640px){.cardcell{border-radius:16px}.cardcell .endcard{margin:14px;border-radius:14px}}
   /* Phones: 3 tiles on top, the Kinsppl tile full width in the middle, 3 tiles below */
-  @media (max-width:639px){
-    .grid9{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto 1fr}
-    .grid9 > img:nth-of-type(4),.grid9 > img:nth-of-type(8){display:none}
-    .grid9 .cardcell{grid-column:1 / -1}
-    .grid9 .endcard p{max-width:none;font-size:15px;line-height:20px}
-    .grid9 .endmark{height:36px}
-    .grid9 .endbtn .chat{height:42px;font-size:15px;padding:0 20px}
-    .grid9 .endcard{padding:18px 16px;gap:12px}
-  }
-  @media (max-width:639px) and (max-height:620px){
-    .grid9 .endcard{padding:12px 12px;gap:8px;margin:8px}
-    .grid9 .endcard p{font-size:13px;line-height:17px}
-    .grid9 .endmark{height:28px}
-    .grid9 .endbtn .chat{height:34px;font-size:13px}
-  }
-  .cardcell .endcard{left:auto;top:auto;transform:none}
-  .cardcell .endcard{width:auto;max-width:none;min-width:0;min-height:0}
-  @media (min-width:640px) and (max-width:999px){
-    .cardcell .endcard{margin:10px;padding:14px 12px;gap:10px}
-    .grid9 .endcard p{font-size:14px;line-height:18px}
-    .grid9 .endmark{height:32px}
-    .grid9 .endbtn .chat{height:40px;font-size:14px;padding:0 16px}
-  }
   /* Kinsppl tile: light grey, no artwork behind it, filling its cell */
-  .cardcell .endcard,.cardcell .endcard.glass{margin:0;border-radius:inherit;background-color:#e4e4e6;background-image:none;border:0;
-    box-shadow:inset 0 1px 1px rgb(255 255 255/.8);-webkit-backdrop-filter:none;backdrop-filter:none}
   /* ---------- No label column: two columns of full-sentence tiles ---------- */
   .tslide .ptable{grid-template-columns:1fr 1fr}
   .tslide .ptable .span2{grid-column:1 / -1}
@@ -887,46 +798,47 @@
   @media (max-width:639px) and (max-height:760px){.tslide .toptag{margin-bottom:8px}}
   @media (max-width:639px) and (max-height:620px){.tslide .toptag{margin-bottom:6px}}
   /* Centre logo: fixed shape so every browser draws it at full width */
-  .grid9 .endmark{aspect-ratio:147 / 36;width:auto;flex:none;max-width:100%}
   /* Centre tile: no fill colour */
-  .cardcell .endcard,.cardcell .endcard.glass{background-color:transparent;box-shadow:none}
   /* ===== Slide 10, rebuilt: the centre tile is always as tall as its content, so nothing is ever cut off ===== */
-  #end .grid9{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(32px,1fr) auto minmax(32px,1fr)}
-  #end .cardcell{overflow:visible;display:flex;align-items:stretch}
-  #end .cardcell .endcard{flex:1;height:auto;min-height:0;overflow:visible;justify-content:center;align-items:center;
-    margin:0;padding:24px 16px;gap:12px}
-  #end .endmark{display:block;flex:none;aspect-ratio:147 / 36;width:auto;max-width:100%;height:48px}
-  #end .endcard p{font-size:15px;line-height:20px;max-width:none;text-align:center}
-  #end .endbtn .chat{height:44px;padding:0 22px;font-size:15px}
   /* Phones: 3 tiles, the Kinsppl tile full width, 3 tiles */
-  @media (max-width:639px){#end .grid9 .cardcell{grid-column:1 / -1}}
   /* Small phones */
-  @media (max-width:639px) and (max-height:620px){
-    #end .cardcell .endcard{padding:14px 12px;gap:8px}
-    #end .endmark{height:40px}
-    #end .endcard p{font-size:14px;line-height:18px}
-    #end .endbtn .chat{height:38px;font-size:14px;padding:0 18px}
-  }
   /* Tablets and up: the logo grows */
-  @media (min-width:640px){
-    #end .cardcell .endcard{padding:28px 20px;gap:14px}
-    #end .endmark{height:56px}
-    #end .endcard p{font-size:17px;line-height:22px}
-    #end .endbtn .chat{height:48px;font-size:16px;padding:0 24px}
-  }
-  @media (min-width:1000px){
-    #end .endmark{height:72px}
-    #end .endcard p{font-size:19px;line-height:24px}
-  }
   /* Short laptop screens: a little smaller, still large */
-  @media (min-width:640px) and (max-height:760px){
-    #end .cardcell .endcard{padding:18px 20px;gap:10px}
-    #end .endmark{height:52px}
-    #end .endcard p{font-size:16px;line-height:21px}
-    #end .endbtn .chat{height:42px;font-size:15px}
-  }
   /* Phones: the middle section is a white tile, same corners as the GIF tiles */
-  @media (max-width:639px){#end .cardcell,#end .cardcell .endcard{background-color:#fff !important;border-radius:12px}}
+
+  /* ---------- Slide 10: GIF row, flat white section, GIF row ---------- */
+  .slide.endslide{padding:0;position:relative;overflow:hidden;background:var(--bg)}
+  .end-stack{position:absolute;left:0;right:0;top:72px;bottom:80px;display:flex;flex-direction:column;gap:6px}
+  .end-gifs{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 8px}
+  .end-gifs img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:12px;display:block}
+  .end-mid{flex:none;background:#fff;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;padding:24px 16px;text-align:center}
+  .end-mid .endmark{display:block;flex:none;height:48px;width:auto;aspect-ratio:147 / 36}
+  .end-mid p{font-size:15px;line-height:20px;font-weight:500;color:var(--ink)}
+  .end-mid .endbtn{margin:0}
+  .end-mid .endbtn .chat{height:44px;padding:0 22px;font-size:15px}
+  @media (max-width:639px) and (max-height:620px){
+    .end-stack{top:60px;bottom:56px}
+    .end-mid{gap:8px;padding:14px 12px}
+    .end-mid .endmark{height:36px}
+    .end-mid p{font-size:14px;line-height:18px}
+    .end-mid .endbtn .chat{height:36px;font-size:14px;padding:0 16px}
+  }
+  @media (min-width:640px){
+    .end-stack{top:92px;bottom:96px;gap:8px}
+    .end-gifs{gap:8px;padding:0 16px}
+    .end-gifs img{border-radius:16px}
+    .end-mid{gap:14px;padding:28px 24px}
+    .end-mid .endmark{height:64px}
+    .end-mid p{font-size:18px;line-height:23px}
+    .end-mid .endbtn .chat{height:48px;font-size:16px;padding:0 24px}
+  }
+  @media (min-width:640px) and (max-height:760px){
+    .end-mid{gap:10px;padding:18px 24px}
+    .end-mid .endmark{height:48px}
+    .end-mid p{font-size:16px;line-height:21px}
+    .end-mid .endbtn .chat{height:42px;font-size:15px}
+  }
 </style>
 </head>
 <body>
@@ -1104,12 +1016,12 @@
     <img src="images/7.jpg" alt="She walks into a golden café holding a shining gold cup" style="object-position:45% 55%" loading="lazy" decoding="async">
     <div class="cap"><p>Suddenly, her $25 coffee feels like a $1 million idea</p></div>
   </section>
+  <!-- ===== Slide 10: three stacked sections: GIFs, white logo section, GIFs ===== -->
   <section class="slide endslide" id="end">
-    <div class="grid9">
-      <img src="art/cat-02.webp" alt="" loading="lazy" decoding="async"><img src="art/cat-08.webp" alt="" loading="lazy" decoding="async"><img src="art/cat-10.webp" alt="" loading="lazy" decoding="async"><img src="art/cat-05.webp" alt="" loading="lazy" decoding="async">
-      <div class="cardcell">
-        <div class="endcard glass" role="group">
-      <svg class="endmark" width="147" height="36" viewBox="0 0 147 36" role="img" aria-label="Kinsppl" xmlns="http://www.w3.org/2000/svg">
+    <div class="end-stack">
+      <div class="end-gifs" aria-hidden="true"><img src="art/cat-02.webp" alt="" decoding="async"><img src="art/cat-08.webp" alt="" decoding="async"><img src="art/cat-10.webp" alt="" decoding="async"></div>
+      <div class="end-mid">
+        <svg class="endmark" width="147" height="36" viewBox="0 0 147 36" role="img" aria-label="Kinsppl" xmlns="http://www.w3.org/2000/svg">
 <path d="M98.1832 27.7953C98.9685 28.0321 99.7858 28.1459 100.606 28.1326C107.245 28.1326 110.116 23.134 110.116 18.1353C110.116 13.5123 107.655 8.92383 103.067 8.92383C100.755 8.92383 99.3716 9.196 97.9954 11.6762V8.92383H97.8957L96.2474 9.02733L87.6454 9.49116V10.6527C88.4564 10.7132 89.2466 10.9375 89.9684 11.312C90.2707 11.5385 90.5183 11.8301 90.6928 12.1652C90.8673 12.5003 90.9643 12.8702 90.9766 13.2478L90.9804 13.3475V31.7053L90.9689 32.1193C90.9689 32.9703 90.6968 33.6679 89.9608 33.9018C89.1159 34.1253 88.2545 34.2804 87.3848 34.3656V35.5654L87.4001 35.5808H102.473V34.3809C101.384 34.2725 100.308 34.0594 99.2604 33.7446C98.9153 33.599 98.6248 33.3485 98.4301 33.0286C98.2353 32.7086 98.1463 32.3355 98.1756 31.9621V27.7953H98.1832ZM98.1832 14.1486C98.5817 14.0247 98.9965 13.9614 99.4137 13.9608C102.135 13.9608 103.105 17.2038 103.105 20.374C103.105 23.6936 102.024 26.9749 100.008 26.9749C98.9652 26.9749 98.1794 26.0818 98.1794 24.215V14.1486H98.1832Z" fill="#131110"/>
 <path d="M120.795 27.7953C121.58 28.0323 122.397 28.1461 123.217 28.1326C129.857 28.1326 132.728 23.134 132.728 18.1353C132.728 13.5123 130.267 8.92383 125.678 8.92383C123.367 8.92383 121.983 9.196 120.607 11.6762V8.92383H120.507L118.859 9.02733L110.257 9.49116V10.6527C111.068 10.7132 111.858 10.9375 112.58 11.312C112.882 11.5385 113.13 11.8301 113.304 12.1652C113.479 12.5003 113.576 12.8702 113.588 13.2478L113.592 13.3475V32.1384C113.592 32.9894 113.308 33.6679 112.576 33.9018C111.731 34.1253 110.87 34.2804 110 34.3656V35.5654L110.015 35.5808H125.088V34.3809C123.999 34.2725 122.923 34.0594 121.876 33.7446C121.531 33.599 121.24 33.3485 121.045 33.0286C120.851 32.7086 120.762 32.3355 120.791 31.9621V27.7953H120.795ZM120.795 14.1486C121.193 14.0247 121.608 13.9614 122.025 13.9608C124.747 13.9608 125.717 17.2038 125.717 20.374C125.717 23.6936 124.636 26.9749 122.619 26.9749C121.577 26.9749 120.791 26.0818 120.791 24.215V14.1486H120.795Z" fill="#131110"/>
 <path d="M78.2797 8.83203C81.4154 8.83203 85.0034 9.80186 87.0197 11.5575L87.0274 15.824C87.0274 15.824 85.5285 15.8163 85.5247 15.801C85.1328 14.4009 84.3746 13.1306 83.3282 12.121C81.8447 10.6375 78.6937 9.33804 76.7387 10.7602C75.4546 11.6917 75.6462 13.1445 76.8039 14.0645C77.2331 14.3969 77.7034 14.6726 78.2031 14.8849C78.8283 15.1522 79.4667 15.3876 80.1159 15.5902C83.2132 16.56 86.9124 17.5682 86.9124 21.8615C86.9124 25.967 83.5544 28.4701 78.5519 28.4701C75.4162 28.4701 71.7976 27.5003 69.7812 25.7447L69.8004 21.482L71.2686 21.4897C71.6605 22.8898 72.4187 24.1601 73.4651 25.1697C75.6232 27.3278 78.9697 26.9828 78.9697 26.9828C80.3497 26.8717 81.0129 26.3465 81.0129 25.1122C81.0129 23.4332 79.8169 22.5745 77.4287 21.7503C74.2547 20.6693 69.9614 19.2127 69.9614 14.8082C69.9614 10.9979 73.1737 8.83203 78.2797 8.83203Z" fill="#131110"/>
@@ -1120,15 +1032,14 @@
 <path d="M46.0444 13.271C46.0321 12.8934 45.9351 12.5235 45.7606 12.1884C45.5861 11.8533 45.3386 11.5618 45.0363 11.3352C44.3144 10.9607 43.5242 10.7364 42.7133 10.6759V9.51437L51.3153 9.0467L52.9636 8.9432L53.0556 8.92403V13.8844C53.4139 12.4584 54.2409 11.1941 55.4039 10.2946C56.5669 9.39505 57.9985 8.91237 59.4687 8.92403C62.5277 8.92403 65.4372 11.0132 65.4372 15.0037V23.9583C65.4372 25.0662 65.8397 25.875 66.7981 26.1778C67.5194 26.3855 68.2635 26.5039 69.0137 26.5305V28.129H55.7389L58.2382 24.9588V16.7938C58.2382 14.9654 56.8582 14.0722 55.3671 14.0722C54.6056 14.0705 53.8624 14.3049 53.2396 14.743V24.9627L55.7389 28.1328H42.4258L42.4335 28.06V26.496C43.1849 26.4694 43.9303 26.351 44.653 26.1433C45.6113 25.8405 46.0444 25.0317 46.0444 23.9238V13.271Z" fill="#131110"/>
 <path d="M135.238 5.32782C135.226 4.95024 135.129 4.58026 134.954 4.24519C134.78 3.91013 134.532 3.61855 134.23 3.39199C133.508 3.01753 132.718 2.79324 131.907 2.73266V1.57116L140.509 1.10733L142.157 1H142.433V24.4216L142.418 24.8778C142.418 25.7288 142.701 26.4111 143.437 26.6411C144.282 26.8649 145.144 27.0201 146.013 27.1049V28.3354H131.65L131.631 28.3048V27.1049C132.501 27.0201 133.362 26.865 134.207 26.6411C134.943 26.4073 135.223 25.7288 135.223 24.8778L135.227 24.4446V7.63931L135.238 5.32782Z" fill="#131110"/>
 </svg>
-      <p>Experience Everything</p>
-      <span class="fluid-border fluid-border--thick endbtn">
+        <p>Experience Everything</p>
+        <span class="fluid-border fluid-border--thick endbtn">
         <span aria-hidden="true" class="fluid-border__glow"><span class="fluid-border__streak fluid-border__streak--d"></span><span class="fluid-border__streak fluid-border__streak--a"></span><span class="fluid-border__streak fluid-border__streak--b"></span><span class="fluid-border__streak fluid-border__streak--c"></span></span>
         <span aria-hidden="true" class="fluid-border__ring"><span class="fluid-border__streak fluid-border__streak--d"></span><span class="fluid-border__streak fluid-border__streak--a"></span><span class="fluid-border__streak fluid-border__streak--b"></span><span class="fluid-border__streak fluid-border__streak--c"></span></span>
         <a class="chat glass-clear ctl-shadow" href="https://kinsppl.ca" target="_blank" rel="noopener">Visit website</a>
       </span>
-    </div>
       </div>
-      <img src="art/cat-14.webp" alt="" loading="lazy" decoding="async"><img src="art/cat-13.webp" alt="" loading="lazy" decoding="async"><img src="art/cat-03.webp" alt="" loading="lazy" decoding="async"><img src="art/cat-15.webp" alt="" loading="lazy" decoding="async">
+      <div class="end-gifs" aria-hidden="true"><img src="art/cat-14.webp" alt="" decoding="async"><img src="art/cat-13.webp" alt="" decoding="async"><img src="art/cat-03.webp" alt="" decoding="async"></div>
     </div>
   </section>
 
