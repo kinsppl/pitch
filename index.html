@@ -885,14 +885,18 @@
 }
 </style>
 <style id="mobile-nav">
-/* Mobile: nav pill sits higher off the bottom edge, and no sound button */
+/* Mobile: nav pill a little off the bottom edge (plus the iPhone home bar), and no sound button */
 @media (max-width:699px){
   .nav .vol{display:none}
-  .nav{bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
+  .nav{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+  /* captions and text always end above the nav: --nav-clear is measured by placeNav() */
+  .cap{bottom:var(--nav-clear,96px)}
+  .tslide{padding-bottom:var(--nav-clear,96px)}
 }
-@media (max-width:699px) and (max-height:760px){.nav{bottom:calc(env(safe-area-inset-bottom,0px) + 20px)}}
-@media (max-width:699px) and (max-height:620px){.nav{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}}
+@media (max-width:699px) and (max-height:760px){.nav{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}}
+@media (max-width:699px) and (max-height:620px){.nav{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}}
 </style>
+
 </head>
 <body>
 
@@ -1156,7 +1160,13 @@
     vol.addEventListener('click',function(e){e.stopPropagation();var on=vol.getAttribute('aria-pressed')==='true';
       vol.setAttribute('aria-pressed',on?'false':'true');vol.setAttribute('aria-label',on?'Sound off':'Sound on');});
 
-    function placeTop(){
+    function placeNav(){
+  var nv=document.querySelector('.nav'); if(!nv) return;
+  var clear=Math.round(window.innerHeight-nv.getBoundingClientRect().top+16);
+  document.documentElement.style.setProperty('--nav-clear',clear+'px');
+}
+placeNav(); window.addEventListener('resize',placeNav); window.addEventListener('load',placeNav);
+function placeTop(){
   var bp=document.querySelector('.brand-pill'),c=document.querySelector('.topcta'); if(!bp||!c) return;
   var h=bp.getBoundingClientRect().height; if(h) c.style.setProperty('--pill-h',Math.round(h)+'px');
 }
