@@ -866,6 +866,10 @@
 /* deck sizing for the last slide button */
 .ws-cta.endcta{display:inline-flex;align-items:center;justify-content:center;height:clamp(36px,5.6vh,48px);padding:0 clamp(18px,2.4vh,26px);font-size:clamp(14px,1.9vh,17px)}
 .ws-cta.endcta:active{transform:scale(.97)}
+/* top right: same height as the logo pill (set by placeTop() in the script) */
+.ws-cta.topcta{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;height:var(--pill-h,48px);padding:0 clamp(14px,4vw,22px);font-size:15px;transition:transform .2s}
+.ws-cta.topcta:active{transform:scale(.95)}
+@media (max-width:380px){.ws-cta.topcta{font-size:14px;padding:0 12px}}
 </style>
 </head>
 <body>
@@ -892,7 +896,7 @@
 <path d="M135.238 5.32782C135.226 4.95024 135.129 4.58026 134.954 4.24519C134.78 3.91013 134.532 3.61855 134.23 3.39199C133.508 3.01753 132.718 2.79324 131.907 2.73266V1.57116L140.509 1.10733L142.157 1H142.433V24.4216L142.418 24.8778C142.418 25.7288 142.701 26.4111 143.437 26.6411C144.282 26.8649 145.144 27.0201 146.013 27.1049V28.3354H131.65L131.631 28.3048V27.1049C132.501 27.0201 133.362 26.865 134.207 26.6411C134.943 26.4073 135.223 25.7288 135.223 24.8778L135.227 24.4446V7.63931L135.238 5.32782Z" fill="#131110"/>
 </svg></a>
   <div class="ctas">
-  <a class="exp glass" href="https://kinsppl.ca" target="_blank" rel="noopener">Visit website</a>
+  <a class="ws-cta topcta" href="https://kinsppl.ca" target="_blank" rel="noopener">Visit website</a>
   </div>
 </header>
 
@@ -1130,7 +1134,12 @@
     vol.addEventListener('click',function(e){e.stopPropagation();var on=vol.getAttribute('aria-pressed')==='true';
       vol.setAttribute('aria-pressed',on?'false':'true');vol.setAttribute('aria-label',on?'Sound off':'Sound on');});
 
-    function placeEnd(){
+    function placeTop(){
+  var bp=document.querySelector('.brand-pill'),c=document.querySelector('.topcta'); if(!bp||!c) return;
+  var h=bp.getBoundingClientRect().height; if(h) c.style.setProperty('--pill-h',Math.round(h)+'px');
+}
+placeTop(); window.addEventListener('resize',placeTop);
+function placeEnd(){
       var tb=document.querySelector('.topbar').getBoundingClientRect(),nv=document.querySelector('.nav').getBoundingClientRect(),gap=8;
       var st=document.querySelector('#end .end-stack'); if(!st) return;
       st.style.setProperty('--end-top',Math.round(tb.bottom+gap)+'px');
