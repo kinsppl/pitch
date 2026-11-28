@@ -246,7 +246,7 @@
   }
 
 
-  /* ---------- Top bar: logo left, "Let's chat" right ---------- */
+  /* ---------- Top bar: logo left, "Visit website" right ---------- */
   /* Animated button: FluidBorder copied from Chrootly/kins-ppl src/app/globals.css */
 .fluid-border {
   position: relative;
@@ -498,10 +498,9 @@
     /* Like the homepage: on phones the second item goes to its own full-width row */
     .topbar{flex-wrap:wrap;row-gap:8px;padding:12px 16px}
     .ctas{order:2;flex:1 0 100%;gap:8px}
-    .ctas>.exp,.ctas>.fluid-border{flex:1 1 0}
-    .ctas .chat,.ctas .exp{width:100%;height:44px;padding:0 12px;font-size:15px}
+    .ctas>.exp{flex:1 1 0}
+    .ctas .exp{width:100%;height:44px;padding:0 12px;font-size:15px}
     .ctas .fluid-border{display:flex}
-    .ctas .chat{height:40px}
     .slide{padding-top:128px}
   }
   @media (max-width:639px) and (max-height:760px){
@@ -509,7 +508,6 @@
     .brand-pill{height:40px;padding:0 16px}
     .wordmark{height:19px}
     .ctas .exp{height:38px;font-size:14px}
-    .ctas .chat{height:34px;font-size:14px}
     .slide{padding-top:104px;padding-bottom:58px}
   }
   @media (max-width:639px) and (max-height:620px){
@@ -518,7 +516,6 @@
     .wordmark{height:18px}
     .ctas{gap:6px}
     .ctas .exp{height:36px;font-size:13px}
-    .ctas .chat{height:32px;font-size:13px}
     .slide{padding-top:94px;padding-bottom:50px}
   }
 
@@ -629,19 +626,15 @@
   }
 
 
-  /* ---------- Phones: logo and both buttons on one line; Let's chat becomes a round chat icon button ---------- */
-  .chat-icon{display:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  /* ---------- Phones: logo and button on one line ---------- */
   @media (max-width:639px){
     .topbar{flex-wrap:nowrap;padding:12px 14px;gap:8px}
     .ctas{order:0;flex:0 0 auto;gap:8px}
-    .ctas>.exp,.ctas>.fluid-border{flex:0 0 auto}
+    .ctas>.exp{flex:0 0 auto}
     .ctas .fluid-border{display:inline-flex}
     .brand-pill{height:48px;padding:0 16px;flex:0 1 auto;min-width:0}
     .wordmark{height:22px}
     .ctas .exp{width:auto;height:48px;padding:0 16px;font-size:15px}
-    .ctas .chat{width:40px;height:40px;padding:0}
-    .chat-text{display:none}
-    .chat-icon{display:block}
     .slide{padding-top:76px}
   }
   @media (max-width:389px){
@@ -650,8 +643,6 @@
     .brand-pill{height:44px;padding:0 13px}
     .wordmark{height:19px}
     .ctas .exp{height:44px;padding:0 13px;font-size:14px}
-    .ctas .chat{width:36px;height:36px}
-    .chat-icon{width:18px;height:18px}
   }
   @media (max-width:339px){
     .topbar{padding:10px 10px;gap:5px}
@@ -659,8 +650,6 @@
     .brand-pill{height:40px;padding:0 11px}
     .wordmark{height:16px}
     .ctas .exp{height:40px;padding:0 11px;font-size:13px}
-    .ctas .chat{width:32px;height:32px}
-    .chat-icon{width:16px;height:16px}
   }
   @media (max-width:639px) and (max-height:760px){.slide{padding-top:70px;padding-bottom:62px}}
   @media (max-width:639px) and (max-height:620px){.slide{padding-top:62px;padding-bottom:54px}}
@@ -781,7 +770,7 @@
   /* A few tiles only: 2 x 3 on phones, 3 x 2 on wide screens */
   /* Centre glass tile: less space on the left and right; it hugs its content */
   /* Centre tile line: smaller and lighter */
-  /* "Visit website" under the logo: the repo's moving purple ring, same as "Let's chat" */
+  /* "Visit website" under the logo: the repo's moving purple ring */
   /* Phones (tall screens): only 4 tiles, 2 x 2 */
   /* ---------- Slide 10: 3 x 3 grid, the Kinsppl tile in the centre, nothing overlaps ---------- */
   /* Tiles take no space of their own, so the grid sets every size */
@@ -839,6 +828,13 @@
     .end-mid p{font-size:16px;line-height:21px}
     .end-mid .endbtn .chat{height:42px;font-size:15px}
   }
+  /* ---------- Slide 10: always fits between the bars, no vertical scroll ---------- */
+  .end-stack{top:var(--end-top,72px);bottom:var(--end-bot,80px)}
+  .end-gifs{min-height:24px}
+  .end-mid{padding:clamp(8px,2.6vh,28px) 16px;gap:clamp(6px,1.6vh,14px)}
+  .end-mid .endmark{height:clamp(26px,6.5vh,64px)}
+  .end-mid p{font-size:clamp(13px,2vh,18px);line-height:1.3}
+  .end-mid .endbtn .chat{height:clamp(32px,5.4vh,48px);font-size:clamp(13px,1.9vh,16px)}
 </style>
 </head>
 <body>
@@ -866,11 +862,6 @@
 </svg></a>
   <div class="ctas">
   <a class="exp glass" href="https://kinsppl.ca" target="_blank" rel="noopener">Visit website</a>
-  <span class="fluid-border fluid-border--thick">
-    <span aria-hidden="true" class="fluid-border__glow"><span class="fluid-border__streak fluid-border__streak--d"></span><span class="fluid-border__streak fluid-border__streak--a"></span><span class="fluid-border__streak fluid-border__streak--b"></span><span class="fluid-border__streak fluid-border__streak--c"></span></span>
-    <span aria-hidden="true" class="fluid-border__ring"><span class="fluid-border__streak fluid-border__streak--d"></span><span class="fluid-border__streak fluid-border__streak--a"></span><span class="fluid-border__streak fluid-border__streak--b"></span><span class="fluid-border__streak fluid-border__streak--c"></span></span>
-    <a class="chat glass-clear ctl-shadow" href="mailto:contact@kinsppl.ca" title="contact@kinsppl.ca" aria-label="Let's chat"><span class="chat-text">Let's chat</span><svg class="chat-icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="message-circle"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></a>
-  </span>
   </div>
 </header>
 
@@ -1111,6 +1102,14 @@
     var vol=document.getElementById('vol');
     vol.addEventListener('click',function(e){e.stopPropagation();var on=vol.getAttribute('aria-pressed')==='true';
       vol.setAttribute('aria-pressed',on?'false':'true');vol.setAttribute('aria-label',on?'Sound off':'Sound on');});
+
+    function placeEnd(){
+      var tb=document.querySelector('.topbar').getBoundingClientRect(),nv=document.querySelector('.nav').getBoundingClientRect(),gap=8;
+      var st=document.querySelector('#end .end-stack'); if(!st) return;
+      st.style.setProperty('--end-top',Math.round(tb.bottom+gap)+'px');
+      st.style.setProperty('--end-bot',Math.round(window.innerHeight-nv.top+gap)+'px');
+    }
+    placeEnd(); window.addEventListener('resize',placeEnd); window.addEventListener('load',placeEnd);
     $('tofirst').addEventListener('click',function(){go(0)});
     $('prev').addEventListener('click',function(){go(current()-1)});
     $('next').addEventListener('click',function(){go(current()+1)});
