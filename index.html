@@ -728,26 +728,7 @@
   .slide.photo{padding:0;position:relative;overflow:hidden;background:#111}
   .slide.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
-  /* ---------- Volume: liquid-glass circle floating left of the bottom bar ---------- */
   .nav{overflow:visible}
-  .nav .vol{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);
-    width:52px;height:52px;border-radius:999px;display:grid;place-items:center;color:var(--ink);
-    box-shadow:inset 0 1px 1px rgb(255 255 255/.95),inset 0 -1px 1px rgb(255 255 255/.45),inset 0 0 0 .5px rgb(0 0 0/.05)}
-  .nav .vol:hover{background-color:rgb(255 255 255/.75)}
-  .nav .vol svg{width:20px;height:20px}
-  .vol .v-off{display:none}
-  .vol[aria-pressed="true"] .v-on{display:none}
-  .vol[aria-pressed="true"] .v-off{display:block}
-  @media (max-width:639px) and (max-height:760px){.nav .vol{width:48px;height:48px}}
-  @media (max-width:639px) and (max-height:620px){.nav .vol{width:44px;height:44px}}
-
-  .nav .vol.glass{background-color:rgb(255 255 255/.6);
-    background-image:linear-gradient(180deg,rgb(255 255 255/.5) 0%,rgb(255 255 255/.12) 38%,rgb(255 255 255/.06) 62%,rgb(255 255 255/.3) 100%);
-    border:.5px solid rgb(255 255 255/.75);
-    -webkit-backdrop-filter:blur(24px) saturate(190%) brightness(1.04);backdrop-filter:blur(24px) saturate(190%) brightness(1.04)}
-  .nav .vol.glass:hover{background-color:rgb(255 255 255/.75)}
-  /* Volume circle floats on the right of the bottom bar */
-  .nav .vol{right:auto;left:calc(100% + 8px)}
 
   /* ---------- Bold story text on the photo slides ---------- */
   .slide.photo::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -885,9 +866,8 @@
 }
 </style>
 <style id="mobile-nav">
-/* Mobile: nav pill a little off the bottom edge (plus the iPhone home bar), and no sound button */
+/* Mobile: nav pill a little off the bottom edge (plus the iPhone home bar),  */
 @media (max-width:699px){
-  .nav .vol{display:none}
   .nav{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
   /* captions and text always end above the nav: --nav-clear is measured by placeNav() */
   .cap{bottom:var(--nav-clear,96px)}
@@ -1122,11 +1102,6 @@
   <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" data-lucide="chevron-left"><path d="m15 18-6-6 6-6" /></svg></button>
   <button class="cnt" id="cnt" aria-label="Go to slide" aria-haspopup="dialog">1 / 2</button>
   <button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" data-lucide="chevron-right"><path d="m9 18 6-6-6-6" /></svg></button>
-  <button class="vol glass" id="vol" aria-label="Sound off" aria-pressed="false"><svg class="v-on" viewBox="0 0 24 24" data-lucide="volume-2"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
-  <path d="M16 9a5 5 0 0 1 0 6" />
-  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg><svg class="v-off" viewBox="0 0 24 24" data-lucide="volume-x"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" />
-  <path d="m16.5 14.5 5-5" />
-  <path d="m16.5 9.5 5 5" /></svg></button>
 </nav>
 
 <script>
@@ -1171,9 +1146,6 @@
     jump.addEventListener('click',function(e){e.stopPropagation()});
     document.addEventListener('click',function(){jump.hidden=true});
 
-    var vol=document.getElementById('vol');
-    vol.addEventListener('click',function(e){e.stopPropagation();var on=vol.getAttribute('aria-pressed')==='true';
-      vol.setAttribute('aria-pressed',on?'false':'true');vol.setAttribute('aria-label',on?'Sound off':'Sound on');});
 
     function placeNav(){
   var nv=document.querySelector('.nav'); if(!nv) return;
