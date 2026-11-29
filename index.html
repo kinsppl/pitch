@@ -831,10 +831,7 @@
   font-weight:600;letter-spacing:-.025em;
   text-decoration:none;white-space:nowrap;cursor:pointer;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  /* fill: liquid clear glass (the deck's .glass-clear recipe) instead of the grey face */
-  background-color:rgb(255 255 255/.22);
-  background-image:linear-gradient(180deg,rgb(255 255 255/.45),rgb(255 255 255/.05) 50%,rgb(255 255 255/.25));
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:linear-gradient(180deg,#f9f9f9 6.19%,#f5f5f5 9.90%,#f4f4f4 12.37%,#f3f3f3 14.85%,#f2f2f2 17.33%,#f1f1f1 19.80%,#efefef 21.04%,#efefef 37.13%,#f1f1f1 38.37%,#f1f1f1 42.08%,#f4f4f4 64.36%,#f4f4f4 81.68%,#f5f5f5 84.16%,#f6f6f6 86.63%,#f8f8f8 90.35%,#f9f9f9 92.82%,#fbfbfb 95.30%,#fbfbfb 100%);
   box-shadow:none; /* deck rule: no drop shadows */
 }
 .ws-cta::before{
@@ -887,6 +884,19 @@
 .finder-star{width:clamp(72px,11vh,112px);height:auto;display:block}
 .finderslide h2{margin:0;color:#fff;font-weight:700;letter-spacing:-0.03em;font-size:clamp(44px,12vw,120px);line-height:1.05}
 @media (min-width:700px){.finderslide h2{font-size:clamp(64px,9vw,128px)}}
+</style>
+<style id="end-spacing">
+/* Last slide middle: small gap logo to tagline, bigger gap tagline to button (all screen sizes) */
+#end .end-mid{gap:0}
+#end .end-mid p{margin:clamp(2px,0.6vh,8px) 0 clamp(14px,3vh,36px)}
+@media (min-width:700px){#end .end-mid p{margin:clamp(4px,0.8vh,10px) 0 clamp(22px,4vh,44px)}}
+</style>
+<style id="short-top-pills">
+/* Shorter top bar: logo pill (and the Visit website button, which matches its height) */
+.topbar .brand-pill{height:40px;padding:0 16px}
+.topbar .brand-pill .wordmark{height:20px}
+@media (max-height:620px) and (max-width:699px){.topbar .brand-pill{height:36px;padding:0 13px}.topbar .brand-pill .wordmark{height:18px}}
+@media (min-width:768px){.topbar .brand-pill{height:48px;padding:0 20px}.topbar .brand-pill .wordmark{height:23px}}
 </style>
 </head>
 <body>
