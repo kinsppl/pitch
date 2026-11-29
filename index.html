@@ -898,6 +898,11 @@
 @media (max-height:620px) and (max-width:699px){.topbar .brand-pill{height:36px;padding:0 13px}.topbar .brand-pill .wordmark{height:18px}}
 @media (min-width:768px){.topbar .brand-pill{height:48px;padding:0 20px}.topbar .brand-pill .wordmark{height:23px}}
 </style>
+<style id="heading-star">
+/* 3D star beside "1. The Finder" in the Solutions table */
+.ph-star{display:flex;align-items:center;gap:.3em}
+.ph-star .hstar{width:1.15em;height:1.15em;flex:none;display:block}
+</style>
 </head>
 <body>
 
@@ -991,7 +996,7 @@
     <span class="tag ptag toptag">Solutions</span>
     <div class="ptable" role="table" aria-label="Solutions">
       <div class="tr thead" role="row">
-        <div class="th" role="columnheader"><h2 class="ph">1. The Finder</h2></div>
+        <div class="th" role="columnheader"><h2 class="ph ph-star">1. The Finder <img class="hstar" src="art/star-3d.png" alt="" width="96" height="96" decoding="async"></h2></div>
         <div class="th" role="columnheader"><h2 class="ph">2. The Kinsperson</h2></div>
       </div>
       <div class="tr" role="row">
